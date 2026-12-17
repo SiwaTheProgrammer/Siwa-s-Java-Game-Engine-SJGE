@@ -1,0 +1,127 @@
+package ru.swa.engine.render;
+
+import org.joml.Matrix4f;
+import ru.swa.engine.core.Window;
+
+import org.lwjgl.opengl.GL;
+import org.lwjgl.opengl.GLCapabilities;
+
+import static org.lwjgl.opengl.GL11.*;
+import static org.lwjgl.opengl.GL13.GL_MULTISAMPLE;
+import static org.lwjgl.opengl.GL13.glEnable;
+
+public class Renderer {
+
+    private final Window window;
+    private final GLCapabilities caps;
+    private final RectRenderer rectRenderer;
+
+    // Clear Color
+    private float clearR = 0.1f;
+    private float clearG = 0.1f;
+    private float clearB = 0.1f;
+    private float clearA = 1.0f;
+
+    private boolean blendEnabled = false;
+
+    public Renderer(Window window) {
+        this.window = window;
+        this.caps = GL.getCapabilities();
+
+        glEnable(GL_DEPTH_TEST);
+        glDepthFunc(GL_LEQUAL);
+
+        glEnable(GL_CULL_FACE);
+        glCullFace(GL_BACK);
+        glFrontFace(GL_CCW);
+
+        if (caps.OpenGL13) {
+            glEnable(GL_MULTISAMPLE);
+        }
+
+        resize(window.getWidth(),window.getHeight());
+
+        this.rectRenderer = new RectRenderer();
+    }
+
+    public void clear() {
+        glClearColor(clearR,clearB,clearG,clearA);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    }
+
+
+    /**
+     * Casts when window get resized.
+     */
+    public void resize(int width, int height) {
+        glViewport(0,0, width, height);
+    }
+
+    /**
+     * Turns on alpha-blending for transparent sprites
+     * cast before sprite rendering
+     */
+    public void enableBlend() {
+        if (!blendEnabled) {
+            glEnable(GL_BLEND);
+            glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+            blendEnabled = true;
+        }
+    }
+
+    public void disableBlend() {
+        if (blendEnabled) {
+            glDisable(GL_BLEND);
+            blendEnabled = false;
+        }
+    }
+
+    // --- clear color setters ---
+
+    public void setClearColor(float r, float g, float b, float a) {
+        this.clearR = r;
+        this.clearG = g;
+        this.clearB = b;
+        this.clearA = a;
+    }
+
+    public void setClearColor(float r, float g, float b) {
+        setClearColor(r, g, b, 1.0f);
+    }
+
+    // --- state access ---
+
+    public boolean isBlendEnabled() { return blendEnabled; }
+    public Window getWindow()       { return window; }
+    public GLCapabilities getCaps() { return caps; }
+
+
+    // --- draw rect ---
+
+    public void drawRect(float x, float y, float w, float h,
+                         float r, float g, float b, float a,
+                         Matrix4f viewProj) {
+        enableBlend();
+        rectRenderer.drawRect(x,y,w,h,r,g,b,a,viewProj);
+    }
+
+    public void drawRect(float x, float y, float w, float h,
+                         float r, float g, float b,
+                         Matrix4f viewProj) {
+        enableBlend();
+        rectRenderer.drawRect(x,y,w,h,r,g,b,1.0f,viewProj);
+    }
+
+    public void drawRect(float x, float y, float w, float h,
+                         int rgb, Matrix4f viewProj) {
+        float r = ((rgb >> 16) & 0xFF) / 255f;
+        float g = ((rgb >> 8) & 0xFF) / 255f;
+        float b = (rgb & 0xFF) / 255f;
+        drawRect(x, y, w, h, r, g, b, 1.0f, viewProj);
+    }
+
+    public void dispose() {
+        rectRenderer.dispose();
+    }
+
+}
