@@ -1,7 +1,7 @@
 package ru.swa.engine.core;
 
 import jdk.jfr.Description;
-import ru.swa.engine.render.Renderer;
+import ru.swa.engine.render.renderer.Renderer;
 import ru.swa.engine.scene.Scene;
 
 public class GameLoop {

@@ -2,7 +2,7 @@ package ru.swa.engine.scene;
 
 import org.joml.Matrix4f;
 import ru.swa.engine.render.Camera2D;
-import ru.swa.engine.render.Renderer;
+import ru.swa.engine.render.renderer.Renderer;
 
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
@@ -46,6 +46,8 @@ public class TestScene implements Scene{
 
         camera.setPosition(WIDTH/2.0f,HEIGHT/2.0f);
 
+
+        renderer.drawLine(0,0,x ,y,0.9f,0.1f,0.1f,viewProj);
 
         // rect trail
         int i = 0;

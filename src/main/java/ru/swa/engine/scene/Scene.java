@@ -1,6 +1,6 @@
 package ru.swa.engine.scene;
 
-import ru.swa.engine.render.Renderer;
+import ru.swa.engine.render.renderer.Renderer;
 
 public interface Scene {
     void init();

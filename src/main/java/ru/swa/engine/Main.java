@@ -2,7 +2,7 @@ package ru.swa.engine;
 
 import ru.swa.engine.core.GameLoop;
 import ru.swa.engine.core.Window;
-import ru.swa.engine.render.Renderer;
+import ru.swa.engine.render.renderer.Renderer;
 import ru.swa.engine.scene.TestScene;
 
 public class Main {

@@ -1,19 +1,20 @@
-package ru.swa.engine.render;
+package ru.swa.engine.render.renderer;
 
 import org.joml.Matrix4f;
+import ru.swa.engine.render.Shader;
+import ru.swa.engine.render.ShaderLoader;
 
 import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.opengl.GL15.*;
 import static org.lwjgl.opengl.GL20.*;
 import static org.lwjgl.opengl.GL30.*;
 
-public class RectRenderer {
-
+class RectRenderer {
     private final int vao;
     private final int vbo;
     private final Shader shader;
 
-    // UNIT QUAD: 2 triangles, 6 vertexes * 2 float = 12 float
+    // UNIT QUAD: 2 triangles, 6 vertices * 2 float = 12 float
     // (0,0) → (1,0) → (1,1) → (0,0) → (1,1) → (0,1)
     private static final float[] QUAD_VERTICES = {
             0f, 0f,
@@ -27,7 +28,7 @@ public class RectRenderer {
     // Reused objects
     private final Matrix4f modelMatrix = new Matrix4f();
 
-    public RectRenderer() {
+    RectRenderer() {
         vao = glGenVertexArrays();
         vbo = glGenBuffers();
 
@@ -41,8 +42,8 @@ public class RectRenderer {
 
         glBindVertexArray(0);
 
-        String vert = ShaderLoader.load("shaders/rect.vert");
-        String frag = ShaderLoader.load("shaders/rect.frag");
+        String vert = ShaderLoader.load("shaders/basic.vert");
+        String frag = ShaderLoader.load("shaders/basic.frag");
 
         shader = new Shader(vert, frag);
     }
@@ -52,17 +53,18 @@ public class RectRenderer {
      *
      * @param x, y       — bottom left edge
      * @param w, h       — size
+     * @param angle        — rotation angle (degree)
      * @param r, g, b, a — color (0..1), a — alpha
      * @param viewProj   — matrix view-projection of camera
      */
-    public void drawRect(float x, float y, float w, float h,
-                         float rot,
+    void drawRect(float x, float y, float w, float h,
+                         float angle,
                          float r, float g, float b, float a,
                          Matrix4f viewProj) {
 
         modelMatrix.identity()
                 .translate(x, y, 0)
-                .rotateZ((float) Math.toRadians(rot))
+                .rotateZ((float) Math.toRadians(angle))
                 .scale(w, h, 1);
 
         shader.bind();
@@ -77,7 +79,7 @@ public class RectRenderer {
         shader.unbind();
     }
 
-    public void dispose() {
+    void dispose() {
         glDeleteVertexArrays(vao);
         glDeleteBuffers(vbo);
         shader.dispose();

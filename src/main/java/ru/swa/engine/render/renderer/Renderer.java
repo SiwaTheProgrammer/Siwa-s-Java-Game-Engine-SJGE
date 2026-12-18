@@ -1,4 +1,4 @@
-package ru.swa.engine.render;
+package ru.swa.engine.render.renderer;
 
 import org.joml.Matrix4f;
 import ru.swa.engine.core.Window;
@@ -14,6 +14,9 @@ public class Renderer {
 
     private final Window window;
     private final GLCapabilities caps;
+
+    // Renderers
+    private final LineRenderer lineRenderer;
     private final RectRenderer rectRenderer;
 
     // Clear Color
@@ -41,6 +44,7 @@ public class Renderer {
 
         resize(window.getWidth(),window.getHeight());
 
+        this.lineRenderer = new LineRenderer();
         this.rectRenderer = new RectRenderer();
     }
 
@@ -95,15 +99,21 @@ public class Renderer {
     public Window getWindow()       { return window; }
     public GLCapabilities getCaps() { return caps; }
 
+    // --- draw line ---
+    public void drawLine(float x1, float y1, float x2, float y2,
+                         float r, float g, float b,
+                         Matrix4f viewProj) {
+        enableBlend();
+        lineRenderer.drawLine(x1,y1,x2,y2,r,g,b,1.0f,viewProj);
+    }
 
     // --- draw rect ---
-
     public void drawRect(float x, float y, float w, float h,
-                         float rot,
+                         float angle,
                          float r, float g, float b, float a,
                          Matrix4f viewProj) {
         enableBlend();
-        rectRenderer.drawRect(x,y,w,h,rot, r,g,b,a,viewProj);
+        rectRenderer.drawRect(x,y,w,h,angle, r,g,b,a,viewProj);
     }
 
     public void drawRect(float x, float y, float w, float h,
@@ -129,6 +139,7 @@ public class Renderer {
     }
 
     public void dispose() {
+        lineRenderer.dispose();
         rectRenderer.dispose();
     }
 
