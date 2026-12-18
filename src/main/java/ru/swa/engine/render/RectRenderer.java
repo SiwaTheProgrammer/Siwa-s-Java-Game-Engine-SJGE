@@ -56,11 +56,13 @@ public class RectRenderer {
      * @param viewProj   — matrix view-projection of camera
      */
     public void drawRect(float x, float y, float w, float h,
+                         float rot,
                          float r, float g, float b, float a,
                          Matrix4f viewProj) {
 
         modelMatrix.identity()
                 .translate(x, y, 0)
+                .rotateZ((float) Math.toRadians(rot))
                 .scale(w, h, 1);
 
         shader.bind();

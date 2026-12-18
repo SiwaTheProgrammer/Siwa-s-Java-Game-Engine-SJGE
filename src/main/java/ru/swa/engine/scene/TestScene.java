@@ -50,11 +50,11 @@ public class TestScene implements Scene{
         // rect trail
         int i = 0;
         for (Point point : points) {
-            renderer.drawRect(point.x, point.y, 64, 48, 0.6f, 0.6f, 0.8f, 0.6f - 0.6f/points.size()*(points.size()-i++), viewProj);
+            renderer.drawRect(point.x, point.y, 64, 48, point.x, 0.6f, 0.6f, 0.8f, 0.6f - 0.6f/points.size()*(points.size()-i++), viewProj);
         }
 
         // debug rect
-        renderer.drawRect(x,y, 64, 48, 0.7f, 0.7f, 0.9f, 1f,viewProj);
+        renderer.drawRect(x,y, 64, 48, x, 0.7f, 0.7f, 0.9f, 1f,viewProj);
 
     }
 

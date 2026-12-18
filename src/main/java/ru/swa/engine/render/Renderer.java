@@ -99,17 +99,25 @@ public class Renderer {
     // --- draw rect ---
 
     public void drawRect(float x, float y, float w, float h,
+                         float rot,
                          float r, float g, float b, float a,
                          Matrix4f viewProj) {
         enableBlend();
-        rectRenderer.drawRect(x,y,w,h,r,g,b,a,viewProj);
+        rectRenderer.drawRect(x,y,w,h,rot, r,g,b,a,viewProj);
+    }
+
+    public void drawRect(float x, float y, float w, float h,
+                         float r, float g, float b, float a,
+                         Matrix4f viewProj) {
+        enableBlend();
+        rectRenderer.drawRect(x,y,w,h,0.0f, r,g,b,a,viewProj);
     }
 
     public void drawRect(float x, float y, float w, float h,
                          float r, float g, float b,
                          Matrix4f viewProj) {
         enableBlend();
-        rectRenderer.drawRect(x,y,w,h,r,g,b,1.0f,viewProj);
+        rectRenderer.drawRect(x,y,w,h,0.0f,r,g,b,1.0f,viewProj);
     }
 
     public void drawRect(float x, float y, float w, float h,
