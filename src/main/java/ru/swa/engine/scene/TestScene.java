@@ -45,7 +45,7 @@ public class TestScene implements Scene{
 
     @Override
     public void render(Renderer renderer, float alpha) {
-        camera.setPosition(WIDTH/2.0f,HEIGHT/2.0f);
+        //camera.setPosition(WIDTH/2.0f,HEIGHT/2.0f);
         Matrix4f viewProj = camera.getViewProjection();
 
         renderer.drawLine(0,0,x ,y,0.9f,0.1f,0.1f,viewProj);

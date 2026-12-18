@@ -37,7 +37,7 @@ public class Renderer {
 
         glEnable(GL_CULL_FACE);
         glCullFace(GL_BACK);
-        glFrontFace(GL_CCW);
+        glFrontFace(GL_CW);
 
         if (caps.OpenGL13) {
             glEnable(GL_MULTISAMPLE);

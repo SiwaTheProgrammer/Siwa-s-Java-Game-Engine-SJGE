@@ -46,9 +46,7 @@ public class Camera2D {
 
     private void updateProjection() {
         // Orthographic projection: world in pixels, center of the screen = (0, 0)
-        float halfW = viewportWidth  / 2f;
-        float halfH = viewportHeight / 2f;
-        projection.identity().ortho(-halfW, halfW, -halfH, halfH, -1f, 1f);
+        projection.identity().ortho(0 , viewportWidth, viewportHeight, 0, -1f, 1f);
     }
 
     private void updateViewProj() {
