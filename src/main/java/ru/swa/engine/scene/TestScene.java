@@ -13,6 +13,7 @@ public class TestScene implements Scene{
     private final Camera2D camera = new Camera2D(WIDTH, HEIGHT);
     private float x = 0, y = 0;
     private float vx = 200, vy = 150;
+    private float waveTime = 0f;
     private final Queue<Point> points = new ConcurrentLinkedQueue<>();
     private float second = 0;
 
@@ -25,8 +26,10 @@ public class TestScene implements Scene{
 
     @Override
     public void update(float fixedDt) {
+
         x += vx * fixedDt;
         y += vy * fixedDt;
+        waveTime+= fixedDt;
         if (x < 0 || x > WIDTH - 64) vx = -vx;
         if (y < 0 || y > HEIGHT - 48)  vy = -vy;
 
@@ -42,22 +45,35 @@ public class TestScene implements Scene{
 
     @Override
     public void render(Renderer renderer, float alpha) {
-        Matrix4f viewProj = camera.getViewProjection();
-
         camera.setPosition(WIDTH/2.0f,HEIGHT/2.0f);
-
+        Matrix4f viewProj = camera.getViewProjection();
 
         renderer.drawLine(0,0,x ,y,0.9f,0.1f,0.1f,viewProj);
 
+        renderer.drawRect(40,500, 50,200, (float) Math.toDegrees(waveTime), 0.2f,0.2f, 0.6f, 1f, viewProj);
         // rect trail
         int i = 0;
         for (Point point : points) {
-            renderer.drawRect(point.x, point.y, 64, 48, point.x, 0.6f, 0.6f, 0.8f, 0.6f - 0.6f/points.size()*(points.size()-i++), viewProj);
+            renderer.drawRect(point.x, point.y, 64, 48, 0.6f, 0.6f, 0.8f, 0.6f - 0.6f/points.size()*(points.size()-i++), viewProj);
         }
 
         // debug rect
-        renderer.drawRect(x,y, 64, 48, x, 0.7f, 0.7f, 0.9f, 1f,viewProj);
+        renderer.drawRect(x,y, 64, 48,0.7f, 0.7f, 0.9f, 1f,viewProj);
 
+
+        // debug circles
+        renderer.drawCircle((float) (WIDTH/2f + Math.cos(waveTime*2)*HEIGHT/4f),
+                (float) (Math.sin(waveTime*2)*HEIGHT/4f + HEIGHT/2f),
+                40, 0f,1f, 0f, viewProj);
+        renderer.drawCircleOutline(WIDTH/2f,
+                (float) (Math.sin(waveTime*2)*HEIGHT/4f + HEIGHT/2f),
+                40, 0f,1f, 0f, viewProj);
+        renderer.drawCircleOutline((float) (-Math.cos(waveTime*2)*HEIGHT/4f +WIDTH/2f),
+                (float) (-Math.sin(waveTime*2)*HEIGHT/4f + HEIGHT/2f),
+                40, 0f,1f, 0f, viewProj);
+        renderer.drawCircle((float) (WIDTH/2f - Math.cos(waveTime*2)*HEIGHT/4f),
+                HEIGHT/2f,
+                40, 0f,1f, 0f, viewProj);
     }
 
     @Override

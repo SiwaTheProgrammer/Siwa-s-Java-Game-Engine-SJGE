@@ -48,7 +48,7 @@ class LineRenderer {
     }
 
     /**
-     * Draws filled rectangle
+     * Draws line
      *
      * @param x1, y1       — start pos
      * @param x2, y2       — end pos

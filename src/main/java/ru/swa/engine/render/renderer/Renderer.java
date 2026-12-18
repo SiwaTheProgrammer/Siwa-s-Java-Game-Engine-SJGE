@@ -18,6 +18,7 @@ public class Renderer {
     // Renderers
     private final LineRenderer lineRenderer;
     private final RectRenderer rectRenderer;
+    private final CircleRenderer circleRenderer;
 
     // Clear Color
     private float clearR = 0.1f;
@@ -46,6 +47,7 @@ public class Renderer {
 
         this.lineRenderer = new LineRenderer();
         this.rectRenderer = new RectRenderer();
+        this.circleRenderer = new CircleRenderer();
     }
 
     public void clear() {
@@ -100,6 +102,13 @@ public class Renderer {
     public GLCapabilities getCaps() { return caps; }
 
     // --- draw line ---
+
+    public void drawLine(float x1, float y1, float x2, float y2,
+                         float r, float g, float b, float a,
+                         Matrix4f viewProj) {
+        enableBlend();
+        lineRenderer.drawLine(x1,y1,x2,y2,r,g,b,a,viewProj);
+    }
     public void drawLine(float x1, float y1, float x2, float y2,
                          float r, float g, float b,
                          Matrix4f viewProj) {
@@ -138,9 +147,36 @@ public class Renderer {
         drawRect(x, y, w, h, r, g, b, 1.0f, viewProj);
     }
 
+    // --- draw circle ---
+    public void drawCircle(float x, float y, float radius,
+                           float r, float g, float b, float a,
+                           Matrix4f viewProj) {
+        enableBlend();
+        circleRenderer.drawCircle(x,y,radius,true,r,g,b,a,viewProj);
+    }
+    public void drawCircle(float x, float y, float radius,
+                           float r, float g, float b,
+                           Matrix4f viewProj) {
+        enableBlend();
+        circleRenderer.drawCircle(x,y,radius,true,r,g,b,1f,viewProj);
+    }
+    public void drawCircleOutline(float x, float y, float radius,
+                           float r, float g, float b, float a,
+                           Matrix4f viewProj) {
+        enableBlend();
+        circleRenderer.drawCircle(x,y,radius,false,r,g,b,a,viewProj);
+    }
+    public void drawCircleOutline(float x, float y, float radius,
+                                  float r, float g, float b,
+                                  Matrix4f viewProj) {
+        enableBlend();
+        circleRenderer.drawCircle(x,y,radius,false,r,g,b,1f,viewProj);
+    }
+
     public void dispose() {
         lineRenderer.dispose();
         rectRenderer.dispose();
+        circleRenderer.dispose();
     }
 
 }
