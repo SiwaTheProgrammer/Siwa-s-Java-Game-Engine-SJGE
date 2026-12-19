@@ -2,6 +2,7 @@ package ru.swa.engine.scene;
 
 import org.joml.Matrix4f;
 import ru.swa.engine.render.Camera2D;
+import ru.swa.engine.render.Texture;
 import ru.swa.engine.render.renderer.Renderer;
 
 import java.util.Queue;
@@ -16,12 +17,15 @@ public class TestScene implements Scene{
     private float waveTime = 0f;
     private final Queue<Point> points = new ConcurrentLinkedQueue<>();
     private float second = 0;
+    private Texture testTexture;
 
     private record Point(float x, float y){}
 
     @Override
     public void init() {
+
         System.out.println("Scene initialized");
+        testTexture = new Texture("src/main/resources/assets/sprites/test.png");
     }
 
     @Override
@@ -47,6 +51,8 @@ public class TestScene implements Scene{
     public void render(Renderer renderer, float alpha) {
         //camera.setPosition(WIDTH/2.0f,HEIGHT/2.0f);
         Matrix4f viewProj = camera.getViewProjection();
+
+        renderer.drawSprite(testTexture, WIDTH/2f, HEIGHT/2f, 500, 400, -waveTime*10, 1f, 1f, 1f, 1f, viewProj);
 
         renderer.drawLine(0,0,x ,y,0.9f,0.1f,0.1f,viewProj);
 
@@ -78,6 +84,12 @@ public class TestScene implements Scene{
 
     @Override
     public void dispose() {
+        if (testTexture != null) {
+            testTexture.dispose();
+            testTexture = null;
+        }
+
         System.out.println("Scene disposed");
+
     }
 }

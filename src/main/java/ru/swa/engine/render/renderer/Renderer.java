@@ -5,6 +5,7 @@ import ru.swa.engine.core.Window;
 
 import org.lwjgl.opengl.GL;
 import org.lwjgl.opengl.GLCapabilities;
+import ru.swa.engine.render.Texture;
 
 import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.opengl.GL13.GL_MULTISAMPLE;
@@ -19,6 +20,7 @@ public class Renderer {
     private final LineRenderer lineRenderer;
     private final RectRenderer rectRenderer;
     private final CircleRenderer circleRenderer;
+    private final SpriteRenderer spriteRenderer;
 
     // Clear Color
     private float clearR = 0.1f;
@@ -48,6 +50,7 @@ public class Renderer {
         this.lineRenderer = new LineRenderer();
         this.rectRenderer = new RectRenderer();
         this.circleRenderer = new CircleRenderer();
+        this.spriteRenderer = new SpriteRenderer();
     }
 
     public void clear() {
@@ -171,6 +174,52 @@ public class Renderer {
                                   Matrix4f viewProj) {
         enableBlend();
         circleRenderer.drawCircle(x,y,radius,false,r,g,b,1f,viewProj);
+    }
+
+    // --- sprite draw ---
+
+    public void drawSprite(Texture texture,
+                           float x, float y, float width, float height,
+                           float rotation,
+                           float r, float g, float b, float a,
+                           Matrix4f viewProj) {
+        enableBlend();
+        spriteRenderer.drawSprite(texture,x,y,width,height,rotation,r,g,b,a,viewProj);
+    }
+
+
+    public void drawSprite(Texture texture,
+                           float x, float y, float width, float height,
+                           float rotation,
+                           Matrix4f viewProj) {
+        enableBlend();
+        spriteRenderer.drawSprite(texture,x,y,width,height,rotation,1f,1f,1f,1f,viewProj);
+    }
+
+
+    public void drawSprite(Texture texture,
+                           float x, float y, float width, float height,
+                           float r, float g, float b, float a,
+                           Matrix4f viewProj) {
+        enableBlend();
+        spriteRenderer.drawSprite(texture,x,y,width,height,0,r,g,b,a,viewProj);
+    }
+
+
+    public void drawSprite(Texture texture,
+                           float x, float y,
+                           float r, float g, float b, float a,
+                           Matrix4f viewProj) {
+        enableBlend();
+        spriteRenderer.drawSprite(texture,x,y,1f,1f,0f,r,g,b,a,viewProj);
+    }
+
+
+    public void drawSprite(Texture texture,
+                           float x, float y,
+                           Matrix4f viewProj) {
+        enableBlend();
+        spriteRenderer.drawSprite(texture,x,y,texture.getWidth(),texture.getHeight(),0,1f,1f,1f,1f,viewProj);
     }
 
     public void dispose() {

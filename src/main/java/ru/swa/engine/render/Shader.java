@@ -54,6 +54,11 @@ public class Shader {
         glUniform4f(loc, r, g, b, a);
     }
 
+    public void setUniform(String name, int value) {
+        int location = glGetUniformLocation(program, name);
+        glUniform1i(location, value);
+    }
+
     public void dispose() {
         glDeleteProgram(program);
     }
