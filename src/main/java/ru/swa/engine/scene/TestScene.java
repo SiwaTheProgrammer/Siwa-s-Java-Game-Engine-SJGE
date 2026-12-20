@@ -18,7 +18,16 @@ public class TestScene implements Scene{
     private final Queue<Point> points = new ConcurrentLinkedQueue<>();
     private float second = 0;
     private Texture testTexture;
-
+    private final float[] triangle= new float[]{
+            0f,0f,
+            2f,0f,
+            1f,1f,
+    };
+    private final float[] star = new float[] {
+            1,0,2,1,2,3,
+            2,1,3,0,2,3,
+            2,1,4,2,0,2
+    };
     private record Point(float x, float y){}
 
     @Override
@@ -52,6 +61,11 @@ public class TestScene implements Scene{
         //camera.setPosition(WIDTH/2.0f,HEIGHT/2.0f);
         Matrix4f viewProj = camera.getViewProjection();
 
+        renderer.drawPolygonOutline(triangle,50,50,10,10, 0,1f,1f,1f,1f,viewProj);
+        renderer.drawPolygon(triangle,50,100,10,10, 0,1f,1f,1f,1f,viewProj);
+        renderer.drawPolygon(star,50,150,10,10, 180,1f,1f,1f,1f,viewProj);
+        renderer.drawPolygonOutline(star,50,200,10,10, 180,1f,1f,1f,1f,viewProj);
+
         renderer.drawSprite(testTexture, WIDTH/2f, HEIGHT/2f, 500, 400, -waveTime*10, 1f, 1f, 1f, 1f, viewProj);
 
         renderer.drawLine(0,0,x ,y,0.9f,0.1f,0.1f,viewProj);
@@ -62,6 +76,7 @@ public class TestScene implements Scene{
         for (Point point : points) {
             renderer.drawRect(point.x, point.y, 64, 48, 0.6f, 0.6f, 0.8f, 0.6f - 0.6f/points.size()*(points.size()-i++), viewProj);
         }
+
 
         // debug rect
         renderer.drawRect(x,y, 64, 48,0.7f, 0.7f, 0.9f, 1f,viewProj);

@@ -20,6 +20,7 @@ public class Renderer {
     private final LineRenderer lineRenderer;
     private final RectRenderer rectRenderer;
     private final CircleRenderer circleRenderer;
+    private final PolygonRenderer polygonRenderer;
     private final SpriteRenderer spriteRenderer;
 
     // Clear Color
@@ -50,6 +51,7 @@ public class Renderer {
         this.lineRenderer = new LineRenderer();
         this.rectRenderer = new RectRenderer();
         this.circleRenderer = new CircleRenderer();
+        this.polygonRenderer = new PolygonRenderer();
         this.spriteRenderer = new SpriteRenderer();
     }
 
@@ -176,6 +178,25 @@ public class Renderer {
         circleRenderer.drawCircle(x,y,radius,false,r,g,b,1f,viewProj);
     }
 
+    // --- polygon draw ---
+
+    public void drawPolygon(float[] vertices,
+                            float x, float y, float w, float h,
+                            float angle,
+                            float r, float g, float b, float a,
+                            Matrix4f viewProj) {
+        enableBlend();
+        polygonRenderer.drawPolygon(vertices, x, y, w, h, angle, r, g, b, a, true, viewProj);
+    }
+    public void drawPolygonOutline(float[] vertices,
+                            float x, float y, float w, float h,
+                            float angle,
+                            float r, float g, float b, float a,
+                            Matrix4f viewProj) {
+        enableBlend();
+        polygonRenderer.drawPolygon(vertices, x, y, w, h, angle, r, g, b, a, false, viewProj);
+    }
+
     // --- sprite draw ---
 
     public void drawSprite(Texture texture,
@@ -226,6 +247,8 @@ public class Renderer {
         lineRenderer.dispose();
         rectRenderer.dispose();
         circleRenderer.dispose();
+        polygonRenderer.dispose();
+        spriteRenderer.dispose();
     }
 
 }
