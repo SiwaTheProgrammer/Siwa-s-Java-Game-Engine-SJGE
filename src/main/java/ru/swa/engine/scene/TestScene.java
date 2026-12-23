@@ -4,6 +4,7 @@ import org.joml.Matrix4f;
 import ru.swa.engine.render.Camera2D;
 import ru.swa.engine.render.Texture;
 import ru.swa.engine.render.renderer.Renderer;
+import ru.swa.engine.render.text.Font;
 
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
@@ -18,6 +19,7 @@ public class TestScene implements Scene{
     private final Queue<Point> points = new ConcurrentLinkedQueue<>();
     private float second = 0;
     private Texture testTexture;
+    private Font testFont;
     private final float[] triangle= new float[]{
             0f,0f,
             2f,0f,
@@ -35,6 +37,7 @@ public class TestScene implements Scene{
 
         System.out.println("Scene initialized");
         testTexture = new Texture("src/main/resources/assets/sprites/test.png");
+        testFont = new Font("src/main/resources/assets/fonts/arialmt.ttf", 48);
     }
 
     @Override
@@ -86,15 +89,23 @@ public class TestScene implements Scene{
         renderer.drawCircle((float) (WIDTH/2f + Math.cos(waveTime*2)*HEIGHT/4f),
                 (float) (Math.sin(waveTime*2)*HEIGHT/4f + HEIGHT/2f),
                 40, 0f,1f, 0f, viewProj);
+        renderer.drawText(testFont, "КРУГ",WIDTH/2f - 16,
+                (float) (Math.sin(waveTime*2)*HEIGHT/4f + HEIGHT/2f) + 4, 16f, 0f,1f, 0f, 1f, viewProj);
         renderer.drawCircleOutline(WIDTH/2f,
                 (float) (Math.sin(waveTime*2)*HEIGHT/4f + HEIGHT/2f),
                 40, 0f,1f, 0f, viewProj);
         renderer.drawCircleOutline((float) (-Math.cos(waveTime*2)*HEIGHT/4f +WIDTH/2f),
                 (float) (-Math.sin(waveTime*2)*HEIGHT/4f + HEIGHT/2f),
                 40, 0f,1f, 0f, viewProj);
+
+        renderer.drawText(testFont, "КРУЖОК",(float) (-Math.cos(waveTime*2)*HEIGHT/4f +WIDTH/2f) -28,
+                (float) (-Math.sin(waveTime*2)*HEIGHT/4f + HEIGHT/2f) + 4, 16f, 0f,1f, 0f, 1f, viewProj);
+
         renderer.drawCircle((float) (WIDTH/2f - Math.cos(waveTime*2)*HEIGHT/4f),
                 HEIGHT/2f,
                 40, 0f,1f, 0f, viewProj);
+
+        renderer.drawText(testFont, Float.toString(waveTime), WIDTH - 100, 50, 12f, 1f, 1f ,1f , 1f,  viewProj);
     }
 
     @Override

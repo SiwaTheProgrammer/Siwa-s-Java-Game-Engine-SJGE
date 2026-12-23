@@ -6,6 +6,7 @@ import ru.swa.engine.core.Window;
 import org.lwjgl.opengl.GL;
 import org.lwjgl.opengl.GLCapabilities;
 import ru.swa.engine.render.Texture;
+import ru.swa.engine.render.text.Font;
 
 import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.opengl.GL13.GL_MULTISAMPLE;
@@ -22,6 +23,7 @@ public class Renderer {
     private final CircleRenderer circleRenderer;
     private final PolygonRenderer polygonRenderer;
     private final SpriteRenderer spriteRenderer;
+    private final TextRenderer textRenderer;
 
     // Clear Color
     private float clearR = 0.1f;
@@ -53,6 +55,7 @@ public class Renderer {
         this.circleRenderer = new CircleRenderer();
         this.polygonRenderer = new PolygonRenderer();
         this.spriteRenderer = new SpriteRenderer();
+        this.textRenderer = new TextRenderer();
     }
 
     public void clear() {
@@ -241,6 +244,20 @@ public class Renderer {
                            Matrix4f viewProj) {
         enableBlend();
         spriteRenderer.drawSprite(texture,x,y,texture.getWidth(),texture.getHeight(),0,1f,1f,1f,1f,viewProj);
+    }
+
+    // --- text draw ---
+
+    public void drawText(
+            Font font,
+            String text,
+            float x, float baselineY,
+            float size,
+            float r, float g, float b, float a,
+            Matrix4f viewProj
+    ) {
+        enableBlend();
+        textRenderer.drawText(font, text, x, baselineY, size, r, g, b, a, viewProj);
     }
 
     public void dispose() {
