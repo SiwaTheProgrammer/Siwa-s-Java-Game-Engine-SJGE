@@ -48,7 +48,7 @@ class SpriteRenderer {
                 4 * Float.BYTES, 0
         );
 
-        // location 1: vec2 aTexCoord
+        // location 1: vec2 aTexCord
         glEnableVertexAttribArray(1);
         glVertexAttribPointer(
                 1, 2, GL_FLOAT, false,

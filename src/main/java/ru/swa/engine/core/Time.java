@@ -1,5 +1,6 @@
 package ru.swa.engine.core;
 
+@SuppressWarnings("unused")
 public class Time {
 
     private static long startTime = System.nanoTime();

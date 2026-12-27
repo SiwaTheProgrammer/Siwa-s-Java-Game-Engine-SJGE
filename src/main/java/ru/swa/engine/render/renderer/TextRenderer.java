@@ -119,7 +119,7 @@ class TextRenderer {
                 cursorX += font.getKerning(previousCodepoint, codepoint) * scale;
             }
 
-            float xpos = cursorX + glyph.xOffset() * scale;
+            float x0 = cursorX + glyph.xOffset() * scale;
 
             // Y-axis points down
             float top = cursorY + glyph.yOffset() * scale;
@@ -127,10 +127,7 @@ class TextRenderer {
             float w = glyph.width() * scale;
             float h = glyph.height() * scale;
 
-            float x0 = xpos;
-            float y0 = top;
-
-            float x1 = xpos + w;
+            float x1 = x0 + w;
             float y1 = top + h;
 
             // Skip geometry for spaces and empty glyphs
@@ -143,12 +140,12 @@ class TextRenderer {
                 float v1 = glyph.v1();
 
                 // first triangle
-                putVertex(x0, y0, u0, v0);
-                putVertex(x1, y0, u1, v0);
+                putVertex(x0, top, u0, v0);
+                putVertex(x1, top, u1, v0);
                 putVertex(x1, y1, u1, v1);
 
                 // second triangle
-                putVertex(x0, y0, u0, v0);
+                putVertex(x0, top, u0, v0);
                 putVertex(x1, y1, u1, v1);
                 putVertex(x0, y1, u0, v1);
                 glyphCount++;

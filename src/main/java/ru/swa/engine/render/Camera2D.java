@@ -2,6 +2,7 @@ package ru.swa.engine.render;
 
 import org.joml.Matrix4f;
 
+@SuppressWarnings("unused")
 public class Camera2D {
 
     private final Matrix4f viewProj = new Matrix4f();

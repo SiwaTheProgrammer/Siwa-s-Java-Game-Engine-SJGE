@@ -5,6 +5,8 @@ import ru.swa.engine.input.Input;
 import ru.swa.engine.render.renderer.Renderer;
 import ru.swa.engine.scene.Scene;
 
+
+@SuppressWarnings("unused")
 public class GameLoop {
 
     @Description("Fixed phy steps per second")

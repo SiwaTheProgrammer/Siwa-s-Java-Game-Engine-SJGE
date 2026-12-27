@@ -1,14 +1,14 @@
 package ru.swa.engine.core;
 
-import org.lwjgl.glfw.GLFW;
 import org.lwjgl.opengl.GL;
 import static org.lwjgl.glfw.GLFW.*;
-import static org.lwjgl.opengl.GL11.*;
 
+@SuppressWarnings("unused")
 public class Window {
 
-    private long handle;
-    private int width, height;
+    private final long handle;
+    private final int width;
+    private final int height;
 
     public Window(int width, int height, String title) {
         this.width = width;

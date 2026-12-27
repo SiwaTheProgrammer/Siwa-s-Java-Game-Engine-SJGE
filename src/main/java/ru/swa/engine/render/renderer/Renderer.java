@@ -12,6 +12,7 @@ import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.opengl.GL13.GL_MULTISAMPLE;
 import static org.lwjgl.opengl.GL13.glEnable;
 
+@SuppressWarnings("unused")
 public class Renderer {
 
     private final Window window;
