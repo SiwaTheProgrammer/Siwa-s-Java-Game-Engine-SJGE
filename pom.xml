@@ -5,9 +5,30 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>ru.swa</groupId>
-    <artifactId>TwoDimGameEngine</artifactId>
+    <artifactId>sjge</artifactId>
     <version>1.0-SNAPSHOT</version>
 
+    <name>Siwa's Java Game Engine (SJGE)</name>
+
+    <description>
+        A lightweight 2D game engine written in Java using LWJGL and OpenGL.
+    </description>
+
+    <url>https://github.com/SiwaTheProgrammer/Siwa-s-Java-Game-Engine-SJGE</url>
+
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <name>SiwaTheProgrammer</name>
+        </developer>
+    </developers>
 
     <build>
         <plugins>
