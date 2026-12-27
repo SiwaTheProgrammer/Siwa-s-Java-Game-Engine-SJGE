@@ -1,6 +1,8 @@
 package ru.swa.engine.scene;
 
 import org.joml.Matrix4f;
+import org.lwjgl.glfw.GLFW;
+import ru.swa.engine.input.Input;
 import ru.swa.engine.render.Camera2D;
 import ru.swa.engine.render.Texture;
 import ru.swa.engine.render.renderer.Renderer;
@@ -43,8 +45,17 @@ public class TestScene implements Scene{
     @Override
     public void update(float fixedDt) {
 
-        x += vx * fixedDt;
-        y += vy * fixedDt;
+        if (Input.isKeyDown(GLFW.GLFW_KEY_W)) {
+            y+=vy * fixedDt;
+        } else if (Input.isKeyDown(GLFW.GLFW_KEY_S)) {
+            y -= vy * fixedDt;
+        }
+        if (Input.isKeyDown(GLFW.GLFW_KEY_D)) {
+            x += vx * fixedDt;
+        } else if (Input.isKeyDown(GLFW.GLFW_KEY_A)) {
+            x -= vx * fixedDt;
+        }
+
         waveTime+= fixedDt;
         if (x < 0 || x > WIDTH - 64) vx = -vx;
         if (y < 0 || y > HEIGHT - 48)  vy = -vy;

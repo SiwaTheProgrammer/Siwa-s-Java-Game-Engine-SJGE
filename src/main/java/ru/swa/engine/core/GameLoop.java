@@ -1,6 +1,7 @@
 package ru.swa.engine.core;
 
 import jdk.jfr.Description;
+import ru.swa.engine.input.Input;
 import ru.swa.engine.render.renderer.Renderer;
 import ru.swa.engine.scene.Scene;
 
@@ -25,6 +26,7 @@ public class GameLoop {
         this.window = window;
         this.renderer = renderer;
         this.scene = scene;
+
     }
 
     public void start() {
@@ -39,12 +41,11 @@ public class GameLoop {
     private void run() {
         Time.reset();
         double accumulator = 0.0;
-
         scene.init();
 
         while (running && !window.shouldClose()) {
             Time.update();
-            // input update
+            Input.beginFrame();
 
             double frameTime = Math.min(Time.getDeltaTime(), MAX_FRAME_TIME);
             accumulator += frameTime;
@@ -61,6 +62,7 @@ public class GameLoop {
             }
 
             float alpha = (float) (accumulator / FIXED_DT);
+
 
             renderer.clear();
             scene.render(renderer,alpha);
